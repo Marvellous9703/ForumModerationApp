@@ -1,0 +1,94 @@
+﻿@model ForumModerationApp.Models.CommentInputModel
+
+@{
+    ViewData["Title"] = "Форум";
+}
+
+<div class="forum-page">
+    <div class="hero-card">
+        <h1>Форум с автоматично модериране</h1>
+        <p>
+            Напишете коментар и системата ще го анализира автоматично чрез ML.NET модел
+            за откриване на грубо и токсично съдържание.
+        </p>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="custom-alert">
+            @TempData["Message"]
+        </div>
+    }
+
+    <div class="content-grid">
+        <div class="main-card">
+            <h2>Нов коментар</h2>
+            <p class="empty-text">
+                Изберете потребител, въведете текст и натиснете бутона за публикуване.
+            </p>
+
+            <form asp-action="Index" method="post">
+                <div class="mb-3">
+                    <label asp-for="Username" class="form-label">Потребител</label>
+                    <select asp-for="Username" class="form-control">
+                        <option value="">-- Изберете потребител --</option>
+                        @foreach (var user in ViewBag.Users)
+                        {
+                            <option value="@user.Username">@user.Username</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Username" class="text-danger d-block mt-2"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Content" class="form-label">Вашият коментар</label>
+                    <textarea asp-for="Content"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Напишете своя коментар тук..."></textarea>
+                    <span asp-validation-for="Content" class="text-danger d-block mt-2"></span>
+                </div>
+
+                <button type="submit" class="main-button">Изпрати коментар</button>
+            </form>
+        </div>
+
+        <div class="side-card">
+            <h3>Как работи</h3>
+            <ul class="info-list">
+                <li>Потребителят публикува коментар</li>
+                <li>ML.NET моделът анализира текста</li>
+                <li>Нормалните коментари се показват автоматично</li>
+                <li>Грубите коментари се изпращат към модератор</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="main-card mt-4">
+        <h2>Одобрени коментари</h2>
+
+        @if (ViewBag.Comments != null && ViewBag.Comments.Count > 0)
+        {
+            @foreach (var comment in ViewBag.Comments)
+            {
+                <div class="comment-box">
+                    <div class="comment-header">
+                        <strong>@comment.Username</strong>
+                        <span>@comment.CreatedOn.ToString("dd.MM.yyyy HH:mm")</span>
+                    </div>
+                    <p class="mb-0">@comment.Content</p>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="empty-text">Все още няма одобрени коментари.</p>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "Начало";
+}
+
+<div class="forum-page">
+    <div class="hero-card home-hero">
+        <h1>SmartForum ML</h1>
+        <p>
+            Форум с автоматично модериране на груби коментари чрез ML.NET.
+            Системата анализира всеки нов коментар и решава дали да бъде
+            публикуван автоматично или изпратен за преглед от модератор.
+        </p>
+
+        <div class="home-buttons">
+            <a asp-controller="Forum" asp-action="Index" class="main-button">Към форума</a>
+            <a asp-controller="Moderator" asp-action="Index" class="main-button secondary-button">Модератор</a>
+            <a asp-controller="Admin" asp-action="Index" class="main-button secondary-button">Администратор</a>
+        </div>
+    </div>
+
+    <div class="content-grid mt-4">
+        <div class="main-card">
+            <h2>Основна идея</h2>
+            <p class="empty-text">
+                Приложението представлява уеб форум, в който всеки потребител може да публикува
+                коментар. Всеки нов коментар се анализира чрез предварително обучен ML.NET модел
+                за текстова класификация.
+            </p>
+            <p class="empty-text">
+                Ако коментарът бъде разпознат като нормален, той се публикува автоматично.
+                Ако бъде маркиран като груб или токсичен, той се изпраща към модераторския панел.
+            </p>
+        </div>
+
+        <div class="side-card">
+            <h3>Функционалности</h3>
+            <ul class="info-list">
+                <li>Публикуване на нови коментари</li>
+                <li>Автоматичен ML анализ на текста</li>
+                <li>Панел за модератор</li>
+                <li>Панел за администратор</li>
+                <li>Активиране и деактивиране на потребители</li>
+                <li>Даване и отнемане на модераторски права</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="content-grid mt-4">
+        <div class="main-card">
+            <h2>Как работи системата</h2>
+            <div class="steps-grid">
+                <div class="step-box">
+                    <div class="step-number">1</div>
+                    <h4>Потребителят пише коментар</h4>
+                    <p>Коментарът се подава през формата във форума.</p>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">2</div>
+                    <h4>ML.NET моделът анализира текста</h4>
+                    <p>Системата извършва prediction за нормално или грубо съдържание.</p>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">3</div>
+                    <h4>Взема се решение</h4>
+                    <p>Нормалните коментари се публикуват, а флагнатите се изпращат за преглед.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="side-card">
+            <h3>Използвани технологии</h3>
+            <ul class="info-list">
+                <li>ASP.NET Core MVC</li>
+                <li>C#</li>
+                <li>ML.NET</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>Bootstrap</li>
+            </ul>
+        </div>
+    </div>
+</div>

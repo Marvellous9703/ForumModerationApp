@@ -1,0 +1,67 @@
+﻿@model List<ForumModerationApp.Models.ForumUser>
+
+@{
+    ViewData["Title"] = "Администратор";
+}
+
+<div class="forum-page">
+    <div class="main-card">
+        <h1>Администраторски панел</h1>
+        <p class="empty-text">Управление на потребители и модераторски права.</p>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="table-responsive">
+                <table class="table custom-table">
+                    <thead>
+                        <tr>
+                            <th>Потребител</th>
+                            <th>Активен</th>
+                            <th>Модератор</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>@user.Username</td>
+                                <td>
+                                    @if (user.IsActive)
+                                    {
+                                        <span class="status-badge active-badge">Да</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge inactive-badge">Не</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (user.IsModerator)
+                                    {
+                                        <span class="status-badge mod-badge">Да</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge inactive-badge">Не</span>
+                                    }
+                                </td>
+                                <td>
+                                    <form asp-action="ToggleModerator" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@user.Id" />
+                                        <button type="submit" class="btn btn-sm btn-warning">Смени роля</button>
+                                    </form>
+
+                                    <form asp-action="ToggleActive" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@user.Id" />
+                                        <button type="submit" class="btn btn-sm btn-dark">Активирай/Деактивирай</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
